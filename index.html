@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAPLAN Maths Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060810;--card:#0e1018;--card2:#141620;
+  --b:#00d4ff;--p:#a855f7;--g:#00ff88;--y:#ffd60a;--r:#ff4d6d;--o:#ff8c00;
+  --text:#e8eaf6;--muted:#5a6080;--border:#1e2235;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* grid bg */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+
+/* HEADER */
+header{text-align:center;padding:3rem 1rem 1.5rem;position:relative;z-index:1;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,212,255,.07) 0%,transparent 70%);pointer-events:none;}
+header h1{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,7vw,4.5rem);font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,var(--b) 0%,var(--p) 50%,var(--g) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;text-transform:uppercase;}
+header p{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:3px;margin-top:.5rem;}
+.header-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:20px;padding:.3rem .9rem;font-size:.7rem;color:var(--b);letter-spacing:1px;text-transform:uppercase;margin-top:.8rem;}
+
+/* SOLVER */
+.solver-section{max-width:780px;margin:0 auto 2rem;padding:0 1rem;position:relative;z-index:1;}
+.solver-label{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+.solver-label .dot{width:6px;height:6px;border-radius:50%;background:var(--b);box-shadow:0 0 8px var(--b);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.solver-box{background:var(--card2);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .2s;}
+.solver-box:focus-within{border-color:var(--b);box-shadow:0 0 0 1px rgba(0,212,255,.15);}
+.solver-input-row{display:flex;align-items:stretch;gap:0;}
+#mathInput{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:500;padding:1rem 1.2rem;}
+#mathInput::placeholder{color:var(--muted);font-weight:300;}
+.solve-btn{background:linear-gradient(135deg,var(--b),var(--p));border:none;border-radius:0 14px 14px 0;padding:.8rem 1.5rem;font-family:'Orbitron',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:1.5px;color:#060810;cursor:pointer;transition:opacity .2s,transform .1s;white-space:nowrap;text-transform:uppercase;}
+.solve-btn:hover{opacity:.88;}.solve-btn:active{transform:scale(.97);}
+
+/* quick examples */
+.quick-examples{display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 1rem;border-top:1px solid var(--border);}
+.qex-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;align-self:center;margin-right:.2rem;}
+.qex{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);border-radius:6px;padding:.25rem .65rem;font-size:.78rem;color:var(--b);cursor:pointer;transition:all .15s;font-weight:500;}
+.qex:hover{background:rgba(0,212,255,.14);border-color:rgba(0,212,255,.4);}
+
+/* RESULT */
+#solveResult{display:none;border-top:1px solid var(--border);}
+#solveResult.visible{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.result-answer{padding:1.2rem 1.4rem;border-bottom:1px solid var(--border);}
+.result-answer .ans-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:.4rem;}
+.result-answer .ans-val{font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:700;color:var(--g);text-shadow:0 0 20px rgba(0,255,136,.3);}
+.result-steps{padding:1rem 1.4rem;}
+.steps-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:.8rem;}
+.step{display:flex;gap:.8rem;margin-bottom:.7rem;align-items:flex-start;}
+.step:last-child{margin-bottom:0;}
+.step-num{width:22px;height:22px;border-radius:50%;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);color:var(--p);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;}
+.step-text{font-size:.88rem;line-height:1.6;color:var(--text);}
+.step-math{font-family:'Orbitron',sans-serif;font-size:.82rem;color:var(--b);background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.12);border-radius:6px;padding:.2rem .6rem;display:inline-block;margin:.2rem 0;}
+.result-tip{margin:0 1.4rem 1.2rem;padding:.7rem 1rem;background:rgba(255,214,10,.05);border:1px solid rgba(255,214,10,.15);border-radius:10px;font-size:.82rem;color:var(--y);line-height:1.5;}
+.loading-dots{display:flex;gap:5px;padding:1.5rem 1.4rem;align-items:center;}
+.loading-dots span{width:8px;height:8px;border-radius:50%;background:var(--b);animation:dot 1s infinite;}
+.loading-dots span:nth-child(2){animation-delay:.2s;}.loading-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes dot{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* TOPIC TABS */
+.topics-section{max-width:1200px;margin:0 auto 1rem;padding:0 1rem;position:relative;z-index:1;}
+.topic-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem;}
+.ttab{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.4rem 1rem;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;}
+.ttab:hover{border-color:var(--b);color:var(--b);}
+.ttab.active{background:rgba(0,212,255,.1);border-color:var(--b);color:var(--b);}
+
+/* MAIN */
+main{max-width:1200px;margin:0 auto;padding:0 1rem 5rem;position:relative;z-index:1;}
+.section-title{font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin:2rem 0 .8rem;padding-left:.2rem;display:flex;align-items:center;gap:.6rem;}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s;}
+.card:hover{transform:translateY(-2px);}
+.ch{padding:.85rem 1.15rem;display:flex;align-items:center;gap:.6rem;border-bottom:1px solid var(--border);}
+.ch .ico{font-size:1.2rem;}
+.ch h2{font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;}
+.cb .ch{background:rgba(0,212,255,.05);border-bottom-color:rgba(0,212,255,.1);}.cb .ch h2{color:var(--b);}.cb:hover{border-color:rgba(0,212,255,.25);}
+.cp .ch{background:rgba(168,85,247,.05);border-bottom-color:rgba(168,85,247,.1);}.cp .ch h2{color:var(--p);}.cp:hover{border-color:rgba(168,85,247,.25);}
+.cg .ch{background:rgba(0,255,136,.05);border-bottom-color:rgba(0,255,136,.1);}.cg .ch h2{color:var(--g);}.cg:hover{border-color:rgba(0,255,136,.25);}
+.cy .ch{background:rgba(255,214,10,.05);border-bottom-color:rgba(255,214,10,.1);}.cy .ch h2{color:var(--y);}.cy:hover{border-color:rgba(255,214,10,.25);}
+.cr .ch{background:rgba(255,77,109,.05);border-bottom-color:rgba(255,77,109,.1);}.cr .ch h2{color:var(--r);}.cr:hover{border-color:rgba(255,77,109,.25);}
+.co .ch{background:rgba(255,140,0,.05);border-bottom-color:rgba(255,140,0,.1);}.co .ch h2{color:var(--o);}.co:hover{border-color:rgba(255,140,0,.25);}
+
+/* formula rows */
+.fl .fi{padding:.55rem 1.15rem;border-bottom:1px solid var(--border);font-size:.85rem;line-height:1.55;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;}
+.fl .fi:last-child{border-bottom:none;}
+.fi .flbl{font-size:.62rem;text-transform:uppercase;letter-spacing:1px;font-weight:600;white-space:nowrap;min-width:90px;}
+.cb .flbl{color:var(--b);}.cp .flbl{color:var(--p);}.cg .flbl{color:var(--g);}.cy .flbl{color:var(--y);}.cr .flbl{color:var(--r);}.co .flbl{color:var(--o);}
+.math{font-family:'Orbitron',sans-serif;font-size:.8rem;color:var(--b);background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.15);border-radius:6px;padding:.15rem .55rem;display:inline-block;}
+.cp .math{color:var(--p);background:rgba(168,85,247,.07);border-color:rgba(168,85,247,.15);}
+.cg .math{color:var(--g);background:rgba(0,255,136,.07);border-color:rgba(0,255,136,.15);}
+.cy .math{color:var(--y);background:rgba(255,214,10,.07);border-color:rgba(255,214,10,.15);}
+.cr .math{color:var(--r);background:rgba(255,77,109,.07);border-color:rgba(255,77,109,.15);}
+.co .math{color:var(--o);background:rgba(255,140,0,.07);border-color:rgba(255,140,0,.15);}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:.83rem;}
+td,th{padding:.55rem 1.1rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+th{font-size:.6rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.02);}
+.hl{color:var(--b);font-weight:600;font-family:'Orbitron',sans-serif;font-size:.78rem;}
+.cb table .hl{color:var(--b);}
+.cp table .hl{color:var(--p);}
+.cg table .hl{color:var(--g);}
+.cy table .hl{color:var(--y);}
+.cr table .hl{color:var(--r);}
+.co table .hl{color:var(--o);}
+
+/* tip banner */
+.tip{background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.15);border-radius:12px;padding:.9rem 1.2rem;font-size:.84rem;color:var(--b);display:flex;gap:.6rem;align-items:flex-start;margin-bottom:1rem;}
+.tip span{color:var(--text);opacity:.85;}
+
+/* TOAST */
+#toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(60px);background:var(--card2);border:1px solid var(--g);border-radius:10px;padding:.6rem 1.2rem;font-size:.82rem;color:var(--g);transition:transform .3s ease;z-index:9998;pointer-events:none;white-space:nowrap;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* TUTOR CHAT */
+.tutor-section{max-width:780px;margin:0 auto 2rem;padding:0 1rem;position:relative;z-index:1;}
+.tutor-box{background:var(--card2);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .2s;}
+.tutor-box:focus-within{border-color:var(--p);box-shadow:0 0 0 1px rgba(168,85,247,.15);}
+.chat-history{max-height:320px;overflow-y:auto;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.7rem;}
+.chat-msg{display:flex;gap:.6rem;align-items:flex-start;animation:fadeUp .2s ease;}
+.chat-msg.user{flex-direction:row-reverse;}
+.msg-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;font-weight:700;}
+.msg-avatar.ai{background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.3);color:var(--p);}
+.msg-avatar.user{background:rgba(0,212,255,.2);border:1px solid rgba(0,212,255,.3);color:var(--b);}
+.msg-bubble{max-width:85%;padding:.6rem .9rem;border-radius:12px;font-size:.86rem;line-height:1.6;}
+.msg-bubble.ai{background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.15);color:var(--text);}
+.msg-bubble.user{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);color:var(--text);}
+.tutor-input-row{display:flex;align-items:stretch;border-top:1px solid var(--border);}
+#tutorInput{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;padding:.9rem 1.2rem;}
+#tutorInput::placeholder{color:var(--muted);font-weight:300;}
+.tutor-btn{background:linear-gradient(135deg,var(--p),#7c3aed);border:none;border-radius:0 14px 14px 0;padding:.8rem 1.3rem;font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:1.5px;color:#fff;cursor:pointer;transition:opacity .2s;white-space:nowrap;text-transform:uppercase;}
+.tutor-btn:hover{opacity:.85;}
+.tutor-suggestions{display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--border);}
+
+/* PRACTICE */
+.practice-section{max-width:780px;margin:0 auto 2rem;padding:0 1rem;position:relative;z-index:1;}
+.practice-box{background:var(--card2);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.practice-topics{display:flex;flex-wrap:wrap;gap:.4rem;padding:.9rem 1rem;border-bottom:1px solid var(--border);}
+.ptopic{background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.15);border-radius:6px;padding:.3rem .8rem;font-size:.78rem;color:var(--g);cursor:pointer;transition:all .15s;font-weight:500;}
+.ptopic:hover,.ptopic.sel{background:rgba(0,255,136,.15);border-color:rgba(0,255,136,.4);}
+.practice-question-area{padding:1.1rem 1.3rem;}
+.pq-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:.6rem;display:flex;align-items:center;justify-content:space-between;}
+.pq-text{font-size:1rem;font-weight:500;color:var(--text);line-height:1.6;margin-bottom:1rem;min-height:28px;}
+.practice-answer-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+#practiceAnswer{flex:1;min-width:120px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.6rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s;}
+#practiceAnswer:focus{border-color:var(--g);}
+#practiceAnswer::placeholder{color:var(--muted);}
+.check-btn{background:linear-gradient(135deg,var(--g),#00cc6a);border:none;border-radius:10px;padding:.6rem 1.2rem;font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;color:#060810;cursor:pointer;white-space:nowrap;transition:opacity .2s;}
+.check-btn:hover{opacity:.85;}
+.gen-btn{background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25);border-radius:10px;padding:.6rem 1rem;font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;color:var(--g);cursor:pointer;white-space:nowrap;transition:all .2s;}
+.gen-btn:hover{background:rgba(0,255,136,.18);}
+#practiceResult{margin-top:.8rem;padding:.8rem 1rem;border-radius:10px;font-size:.88rem;line-height:1.6;display:none;}
+#practiceResult.correct{background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);color:var(--g);display:block;}
+#practiceResult.wrong{background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.2);color:var(--r);display:block;}
+
+/* SCORE TRACKER */
+.score-tracker{max-width:780px;margin:0 auto .5rem 0;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.score-pill{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:.3rem .9rem;font-size:.75rem;display:flex;align-items:center;gap:.4rem;}
+.score-pill .sp-val{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.85rem;}
+.score-pill.correct .sp-val{color:var(--g);}
+.score-pill.wrong .sp-val{color:var(--r);}
+.score-pill.streak .sp-val{color:var(--y);}
+
+/* HISTORY */
+.history-strip{max-width:780px;margin:0 auto .8rem;padding:0 1rem;position:relative;z-index:1;display:none;}
+.history-strip.visible{display:block;}
+.history-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:.4rem;}
+.history-items{display:flex;flex-wrap:wrap;gap:.35rem;}
+.hist-item{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:.25rem .7rem;font-size:.78rem;color:var(--muted);cursor:pointer;transition:all .15s;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hist-item:hover{border-color:var(--b);color:var(--b);}
+
+/* responsive */
+@media(max-width:500px){header h1{font-size:1.8rem;} .solve-btn,.tutor-btn{padding:.8rem .9rem;font-size:.65rem;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NAPLAN Maths</h1>
+  <p>Year 7 — Formulas, Concepts &amp; AI Solver</p>
+  <div class="header-badge">⚡ Powered by Groq AI</div>
+</header>
+
+<!-- AI SOLVER -->
+<div class="solver-section">
+  <div class="solver-label" style="color:var(--b)">
+    <span class="dot"></span>
+    AI Maths Solver — type any problem, get full step-by-step working
+  </div>
+  <div class="solver-box">
+    <div class="solver-input-row">
+      <input type="text" id="mathInput" placeholder="e.g.  3x + 7 = 22  ·  area of circle r=5  ·  15% of 240  ·  2³ × 4..." autocomplete="off"/>
+      <button class="solve-btn" id="solveBtn">Solve ▶</button>
+    </div>
+    <div class="quick-examples">
+      <span class="qex-label">Try:</span>
+      <span class="qex" onclick="quickSolve('solve 3x + 5 = 20')">3x + 5 = 20</span>
+      <span class="qex" onclick="quickSolve('area of a triangle base 8 height 5')">Triangle area</span>
+      <span class="qex" onclick="quickSolve('what is 35% of 180')">35% of 180</span>
+      <span class="qex" onclick="quickSolve('simplify the fraction 18/24')">Simplify 18/24</span>
+      <span class="qex" onclick="quickSolve('convert 0.625 to a fraction')">0.625 to fraction</span>
+      <span class="qex" onclick="quickSolve('perimeter of rectangle 9cm by 4cm')">Rectangle perim</span>
+      <span class="qex" onclick="quickSolve('what is 2 to the power of 6')">2⁶</span>
+      <span class="qex" onclick="quickSolve('find the mean of 4, 7, 9, 11, 14')">Mean of data</span>
+    </div>
+    <div id="solveResult">
+      <div id="solveLoading" class="loading-dots" style="display:none"><span></span><span></span><span></span></div>
+      <div id="solveInner" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- HISTORY STRIP -->
+<div class="history-strip" id="historyStrip">
+  <div style="padding:0 1rem">
+    <div class="history-label">🕐 Recent problems — click to re-solve</div>
+    <div class="history-items" id="historyItems"></div>
+  </div>
+</div>
+
+<!-- AI TUTOR CHAT -->
+<div class="tutor-section">
+  <div class="solver-label" style="color:var(--p)">
+    <span class="dot" style="background:var(--p);box-shadow:0 0 8px var(--p)"></span>
+    AI Maths Tutor — ask anything in plain English
+  </div>
+  <div class="tutor-box">
+    <div class="tutor-suggestions">
+      <span class="qex-label" style="color:var(--muted)">Ask:</span>
+      <span class="qex" style="color:var(--p);background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.2)" onclick="quickAsk('how do I find the median of a data set?')">How to find median?</span>
+      <span class="qex" style="color:var(--p);background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.2)" onclick="quickAsk('explain how BODMAS works with an example')">Explain BODMAS</span>
+      <span class="qex" style="color:var(--p);background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.2)" onclick="quickAsk('what is the difference between area and perimeter?')">Area vs Perimeter</span>
+      <span class="qex" style="color:var(--p);background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.2)" onclick="quickAsk('how do I solve an equation with x on both sides?')">Solve for x</span>
+      <span class="qex" style="color:var(--p);background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.2)" onclick="quickAsk('how do I convert a fraction to a percentage?')">Fraction to %</span>
+      <span class="qex" style="color:var(--p);background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.2)" onclick="quickAsk('when do I use Pythagoras theorem?')">When to use Pythagoras</span>
+    </div>
+    <div class="chat-history" id="chatHistory"></div>
+    <div class="tutor-input-row">
+      <input type="text" id="tutorInput" placeholder="Ask anything... e.g. why does a negative times negative equal positive?" autocomplete="off"/>
+      <button class="tutor-btn" id="tutorBtn">Ask ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRACTICE QUESTION GENERATOR -->
+<div class="practice-section">
+  <div class="solver-label" style="color:var(--g)">
+    <span class="dot" style="background:var(--g);box-shadow:0 0 8px var(--g)"></span>
+    Practice Questions — generate, answer, get marked instantly
+  </div>
+  <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem;flex-wrap:wrap;">
+    <div class="score-tracker">
+      <div class="score-pill correct"><span class="sp-val" id="correctCount">0</span> <span style="color:var(--muted);font-size:.7rem">correct</span></div>
+      <div class="score-pill wrong"><span class="sp-val" id="wrongCount">0</span> <span style="color:var(--muted);font-size:.7rem">wrong</span></div>
+      <div class="score-pill streak"><span class="sp-val" id="streakCount">0</span> <span style="color:var(--muted);font-size:.7rem">🔥 streak</span></div>
+    </div>
+  </div>
+  <div class="practice-box">
+    <div class="practice-topics">
+      <span class="qex-label" style="color:var(--muted)">Topic:</span>
+      <span class="ptopic sel" data-topic="mixed">🎲 Random</span>
+      <span class="ptopic" data-topic="fractions">Fractions</span>
+      <span class="ptopic" data-topic="percentages">Percentages</span>
+      <span class="ptopic" data-topic="algebra">Algebra</span>
+      <span class="ptopic" data-topic="area and perimeter">Area & Perimeter</span>
+      <span class="ptopic" data-topic="probability">Probability</span>
+      <span class="ptopic" data-topic="statistics and averages">Statistics</span>
+      <span class="ptopic" data-topic="pythagoras theorem">Pythagoras</span>
+      <span class="ptopic" data-topic="ratios and rates">Ratios</span>
+      <span class="ptopic" data-topic="powers and roots">Powers</span>
+    </div>
+    <div class="practice-question-area">
+      <div class="pq-label">
+        <span>Question</span>
+        <button class="gen-btn" id="genBtn">⟳ New Question</button>
+      </div>
+      <div class="pq-text" id="practiceQuestion">Click "New Question" to generate a practice problem!</div>
+      <div class="practice-answer-row">
+        <input type="text" id="practiceAnswer" placeholder="Type your answer here..." autocomplete="off"/>
+        <button class="check-btn" id="checkBtn">Check ✓</button>
+      </div>
+      <div id="practiceResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET -->
+<main>
+  <div class="tip">⚡ <span><strong style="color:var(--b)">NAPLAN tip:</strong> Always show your working — even if your final answer is wrong, you can still get marks for correct steps. Write the formula first, then substitute.</span></div>
+
+  <!-- NUMBER & ALGEBRA -->
+  <div class="section-title">Number &amp; Algebra</div>
+  <div class="grid">
+
+    <div class="card cb">
+      <div class="ch"><span class="ico">➗</span><h2>Order of Operations</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Rule</div><span class="math">BODMAS</span></div>
+        <div class="fi"><div class="flbl">B</div>Brackets first — always do ( ) first</div>
+        <div class="fi"><div class="flbl">O</div>Orders — powers &amp; roots (e.g. 3², √16)</div>
+        <div class="fi"><div class="flbl">D / M</div>Division &amp; Multiplication — left to right</div>
+        <div class="fi"><div class="flbl">A / S</div>Addition &amp; Subtraction — left to right</div>
+        <div class="fi"><div class="flbl">Example</div><span class="math">3 + 4 × 2 = 3 + 8 = 11</span> (not 14)</div>
+      </div>
+    </div>
+
+    <div class="card cp">
+      <div class="ch"><span class="ico">🔢</span><h2>Fractions</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Add / Sub</div>Same denominator → add tops. Different → find LCD first</div>
+        <div class="fi"><div class="flbl">Multiply</div><span class="math">a/b × c/d = ac/bd</span></div>
+        <div class="fi"><div class="flbl">Divide</div><span class="math">a/b ÷ c/d = a/b × d/c</span> (flip &amp; multiply)</div>
+        <div class="fi"><div class="flbl">Simplify</div>Divide top &amp; bottom by their HCF</div>
+        <div class="fi"><div class="flbl">Mixed →</div><span class="math">2¾ = (2×4+3)/4 = 11/4</span></div>
+        <div class="fi"><div class="flbl">Fraction of</div><span class="math">3/5 of 40 = 40 ÷ 5 × 3 = 24</span></div>
+      </div>
+    </div>
+
+    <div class="card cg">
+      <div class="ch"><span class="ico">💯</span><h2>Percentages</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">% of amount</div><span class="math">% ÷ 100 × amount</span></div>
+        <div class="fi"><div class="flbl">Increase by %</div><span class="math">amount × (1 + %/100)</span></div>
+        <div class="fi"><div class="flbl">Decrease by %</div><span class="math">amount × (1 − %/100)</span></div>
+        <div class="fi"><div class="flbl">% change</div><span class="math">(change ÷ original) × 100</span></div>
+        <div class="fi"><div class="flbl">→ fraction</div><span class="math">35% = 35/100 = 7/20</span></div>
+        <div class="fi"><div class="flbl">→ decimal</div><span class="math">35% = 0.35</span></div>
+        <div class="fi"><div class="flbl">Example</div>15% of 240 = 0.15 × 240 = <strong style="color:var(--g)">36</strong></div>
+      </div>
+    </div>
+
+    <div class="card cy">
+      <div class="ch"><span class="ico">⚡</span><h2>Powers &amp; Roots</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Power</div><span class="math">aⁿ</span> = a multiplied by itself n times</div>
+        <div class="fi"><div class="flbl">Square</div><span class="math">5² = 25</span> &nbsp; <span class="math">12² = 144</span></div>
+        <div class="fi"><div class="flbl">Cube</div><span class="math">2³ = 8</span> &nbsp; <span class="math">3³ = 27</span> &nbsp; <span class="math">4³ = 64</span></div>
+        <div class="fi"><div class="flbl">√ Square root</div><span class="math">√144 = 12</span> &nbsp; <span class="math">√81 = 9</span></div>
+        <div class="fi"><div class="flbl">Multiply</div><span class="math">aᵐ × aⁿ = aᵐ⁺ⁿ</span></div>
+        <div class="fi"><div class="flbl">Divide</div><span class="math">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</span></div>
+        <div class="fi"><div class="flbl">Zero power</div><span class="math">a⁰ = 1</span> always</div>
+      </div>
+    </div>
+
+    <div class="card cr">
+      <div class="ch"><span class="ico">🔤</span><h2>Algebra Basics</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Like terms</div>Only add/subtract same variables: <span class="math">3x + 5x = 8x</span></div>
+        <div class="fi"><div class="flbl">Expand</div><span class="math">3(x + 4) = 3x + 12</span></div>
+        <div class="fi"><div class="flbl">Factorise</div><span class="math">6x + 9 = 3(2x + 3)</span></div>
+        <div class="fi"><div class="flbl">Solve 1-step</div><span class="math">x + 5 = 12 → x = 7</span></div>
+        <div class="fi"><div class="flbl">Solve 2-step</div><span class="math">3x − 4 = 11 → 3x = 15 → x = 5</span></div>
+        <div class="fi"><div class="flbl">Substitute</div>If x=3: <span class="math">2x² + 1 = 2(9)+1 = 19</span></div>
+      </div>
+    </div>
+
+    <div class="card co">
+      <div class="ch"><span class="ico">📊</span><h2>Ratios &amp; Rates</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Simplify ratio</div>Divide both by HCF: <span class="math">12:8 = 3:2</span></div>
+        <div class="fi"><div class="flbl">Divide in ratio</div>Total parts → find 1 part → multiply</div>
+        <div class="fi"><div class="flbl">Example</div>Share $60 in ratio 2:3 → 5 parts → 1 part=$12 → <strong style="color:var(--o)">$24 : $36</strong></div>
+        <div class="fi"><div class="flbl">Rate</div>Amount per unit: <span class="math">60km in 2hr = 30km/h</span></div>
+        <div class="fi"><div class="flbl">Speed</div><span class="math">Speed = Distance ÷ Time</span></div>
+        <div class="fi"><div class="flbl">Unitary</div>Find cost of 1, then multiply for any amount</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MEASUREMENT & GEOMETRY -->
+  <div class="section-title">Measurement &amp; Geometry</div>
+  <div class="grid">
+
+    <div class="card cb">
+      <div class="ch"><span class="ico">📐</span><h2>Area Formulas</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Square</div><span class="math">A = s²</span></div>
+        <div class="fi"><div class="flbl">Rectangle</div><span class="math">A = l × w</span></div>
+        <div class="fi"><div class="flbl">Triangle</div><span class="math">A = ½ × b × h</span></div>
+        <div class="fi"><div class="flbl">Parallelogram</div><span class="math">A = b × h</span></div>
+        <div class="fi"><div class="flbl">Trapezium</div><span class="math">A = ½(a+b) × h</span></div>
+        <div class="fi"><div class="flbl">Circle</div><span class="math">A = π r²</span></div>
+        <div class="fi"><div class="flbl">π ≈</div>3.14159 or use calculator value</div>
+      </div>
+    </div>
+
+    <div class="card cp">
+      <div class="ch"><span class="ico">📏</span><h2>Perimeter &amp; Circumference</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Rectangle</div><span class="math">P = 2(l + w)</span></div>
+        <div class="fi"><div class="flbl">Square</div><span class="math">P = 4s</span></div>
+        <div class="fi"><div class="flbl">Triangle</div><span class="math">P = a + b + c</span></div>
+        <div class="fi"><div class="flbl">Circle (C)</div><span class="math">C = 2πr = πd</span></div>
+        <div class="fi"><div class="flbl">Any shape</div>Add ALL side lengths together</div>
+        <div class="fi"><div class="flbl">Units</div>Perimeter → cm, m &nbsp;|&nbsp; Area → cm², m²</div>
+      </div>
+    </div>
+
+    <div class="card cg">
+      <div class="ch"><span class="ico">📦</span><h2>Volume &amp; Surface Area</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Cube</div><span class="math">V = s³</span></div>
+        <div class="fi"><div class="flbl">Rectangular prism</div><span class="math">V = l × w × h</span></div>
+        <div class="fi"><div class="flbl">Triangular prism</div><span class="math">V = ½ b h × length</span></div>
+        <div class="fi"><div class="flbl">Cylinder</div><span class="math">V = π r² h</span></div>
+        <div class="fi"><div class="flbl">SA of cube</div><span class="math">SA = 6s²</span></div>
+        <div class="fi"><div class="flbl">SA of rect. prism</div><span class="math">SA = 2(lw + lh + wh)</span></div>
+        <div class="fi"><div class="flbl">Units</div>Volume → cm³, m³</div>
+      </div>
+    </div>
+
+    <div class="card cy">
+      <div class="ch"><span class="ico">📐</span><h2>Angles</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Straight line</div><span class="math">= 180°</span></div>
+        <div class="fi"><div class="flbl">Full rotation</div><span class="math">= 360°</span></div>
+        <div class="fi"><div class="flbl">Triangle sum</div><span class="math">= 180°</span></div>
+        <div class="fi"><div class="flbl">Quadrilateral</div><span class="math">= 360°</span></div>
+        <div class="fi"><div class="flbl">Vertically opp.</div>Equal angles when lines cross</div>
+        <div class="fi"><div class="flbl">Co-interior</div><span class="math">= 180°</span> (parallel lines, same side)</div>
+        <div class="fi"><div class="flbl">Alternate</div>Equal (parallel lines, Z-shape)</div>
+        <div class="fi"><div class="flbl">Corresponding</div>Equal (parallel lines, F-shape)</div>
+      </div>
+    </div>
+
+    <div class="card cr">
+      <div class="ch"><span class="ico">📐</span><h2>Pythagoras' Theorem</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Rule</div><span class="math">a² + b² = c²</span> (right-angled triangles only)</div>
+        <div class="fi"><div class="flbl">Find hyp.</div><span class="math">c = √(a² + b²)</span></div>
+        <div class="fi"><div class="flbl">Find a side</div><span class="math">a = √(c² − b²)</span></div>
+        <div class="fi"><div class="flbl">Example</div>a=3, b=4 → <span class="math">c = √(9+16) = √25 = 5</span></div>
+        <div class="fi"><div class="flbl">Check</div>Always the longest side (hypotenuse) = c</div>
+        <div class="fi"><div class="flbl">Common sets</div>3,4,5 &nbsp;&nbsp; 5,12,13 &nbsp;&nbsp; 8,15,17</div>
+      </div>
+    </div>
+
+    <div class="card co">
+      <div class="ch"><span class="ico">🔄</span><h2>Transformations</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Translation</div>Slide — same shape, same size, new position</div>
+        <div class="fi"><div class="flbl">Reflection</div>Flip over a mirror line</div>
+        <div class="fi"><div class="flbl">Rotation</div>Turn around a centre point (CW or CCW)</div>
+        <div class="fi"><div class="flbl">Dilation</div>Enlarge/shrink by a scale factor</div>
+        <div class="fi"><div class="flbl">Congruent</div>Same shape AND same size</div>
+        <div class="fi"><div class="flbl">Similar</div>Same shape, different size (scaled)</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATISTICS & PROBABILITY -->
+  <div class="section-title">Statistics &amp; Probability</div>
+  <div class="grid">
+
+    <div class="card cb">
+      <div class="ch"><span class="ico">📊</span><h2>Data &amp; Averages</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Mean</div><span class="math">Sum of all values ÷ count</span></div>
+        <div class="fi"><div class="flbl">Median</div>Middle value when sorted in order</div>
+        <div class="fi"><div class="flbl">Mode</div>Most frequent value (can have 0, 1 or more)</div>
+        <div class="fi"><div class="flbl">Range</div><span class="math">Highest − Lowest</span></div>
+        <div class="fi"><div class="flbl">Even count median</div>Average of two middle values</div>
+        <div class="fi"><div class="flbl">Outlier</div>A value much higher/lower than the rest</div>
+      </div>
+    </div>
+
+    <div class="card cp">
+      <div class="ch"><span class="ico">🎲</span><h2>Probability</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Formula</div><span class="math">P = favourable outcomes ÷ total outcomes</span></div>
+        <div class="fi"><div class="flbl">Scale</div>0 = impossible &nbsp;|&nbsp; 1 = certain</div>
+        <div class="fi"><div class="flbl">Complement</div><span class="math">P(not A) = 1 − P(A)</span></div>
+        <div class="fi"><div class="flbl">Example</div>P(rolling 4 on die) = <span class="math">1/6</span></div>
+        <div class="fi"><div class="flbl">Expected</div><span class="math">P × total trials</span></div>
+        <div class="fi"><div class="flbl">As %</div>Multiply P by 100</div>
+      </div>
+    </div>
+
+    <div class="card cg">
+      <div class="ch"><span class="ico">📈</span><h2>Graphs &amp; Charts</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Bar graph</div>Comparing categories — bars don't touch</div>
+        <div class="fi"><div class="flbl">Histogram</div>Frequency of continuous data — bars touch</div>
+        <div class="fi"><div class="flbl">Line graph</div>Change over time</div>
+        <div class="fi"><div class="flbl">Pie chart</div>Parts of a whole — angles must sum to 360°</div>
+        <div class="fi"><div class="flbl">Scatter plot</div>Shows relationship between two variables</div>
+        <div class="fi"><div class="flbl">Stem-leaf</div>Each number split into stem | leaf</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NUMBER FACTS -->
+  <div class="section-title">Key Number Facts</div>
+  <div class="grid-3">
+
+    <div class="card cy">
+      <div class="ch"><span class="ico">✖️</span><h2>Times Tables</h2></div>
+      <table>
+        <tr><th>×</th><th>6</th><th>7</th><th>8</th><th>9</th><th>11</th><th>12</th></tr>
+        <tr><td class="hl">6</td><td>36</td><td>42</td><td>48</td><td>54</td><td>66</td><td>72</td></tr>
+        <tr><td class="hl">7</td><td>42</td><td>49</td><td>56</td><td>63</td><td>77</td><td>84</td></tr>
+        <tr><td class="hl">8</td><td>48</td><td>56</td><td>64</td><td>72</td><td>88</td><td>96</td></tr>
+        <tr><td class="hl">9</td><td>54</td><td>63</td><td>72</td><td>81</td><td>99</td><td>108</td></tr>
+        <tr><td class="hl">11</td><td>66</td><td>77</td><td>88</td><td>99</td><td>121</td><td>132</td></tr>
+        <tr><td class="hl">12</td><td>72</td><td>84</td><td>96</td><td>108</td><td>132</td><td>144</td></tr>
+      </table>
+    </div>
+
+    <div class="card cr">
+      <div class="ch"><span class="ico">🟦</span><h2>Squares &amp; Cubes</h2></div>
+      <table>
+        <tr><th>n</th><th>n²</th><th>n³</th><th>√n²</th></tr>
+        <tr><td class="hl">1</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td class="hl">2</td><td>4</td><td>8</td><td>1.41</td></tr>
+        <tr><td class="hl">3</td><td>9</td><td>27</td><td>1.73</td></tr>
+        <tr><td class="hl">4</td><td>16</td><td>64</td><td>2</td></tr>
+        <tr><td class="hl">5</td><td>25</td><td>125</td><td>2.24</td></tr>
+        <tr><td class="hl">6</td><td>36</td><td>216</td><td>2.45</td></tr>
+        <tr><td class="hl">7</td><td>49</td><td>343</td><td>2.65</td></tr>
+        <tr><td class="hl">8</td><td>64</td><td>512</td><td>2.83</td></tr>
+        <tr><td class="hl">9</td><td>81</td><td>729</td><td>3</td></tr>
+        <tr><td class="hl">10</td><td>100</td><td>1000</td><td>3.16</td></tr>
+        <tr><td class="hl">12</td><td>144</td><td>1728</td><td>3.46</td></tr>
+      </table>
+    </div>
+
+    <div class="card co">
+      <div class="ch"><span class="ico">🔀</span><h2>Fraction ↔ Decimal ↔ %</h2></div>
+      <table>
+        <tr><th>Fraction</th><th>Decimal</th><th>%</th></tr>
+        <tr><td class="hl">1/2</td><td>0.5</td><td>50%</td></tr>
+        <tr><td class="hl">1/3</td><td>0.333...</td><td>33.3%</td></tr>
+        <tr><td class="hl">2/3</td><td>0.667...</td><td>66.7%</td></tr>
+        <tr><td class="hl">1/4</td><td>0.25</td><td>25%</td></tr>
+        <tr><td class="hl">3/4</td><td>0.75</td><td>75%</td></tr>
+        <tr><td class="hl">1/5</td><td>0.2</td><td>20%</td></tr>
+        <tr><td class="hl">1/8</td><td>0.125</td><td>12.5%</td></tr>
+        <tr><td class="hl">1/10</td><td>0.1</td><td>10%</td></tr>
+        <tr><td class="hl">1/100</td><td>0.01</td><td>1%</td></tr>
+        <tr><td class="hl">5/8</td><td>0.625</td><td>62.5%</td></tr>
+      </table>
+    </div>
+
+    <div class="card cb">
+      <div class="ch"><span class="ico">📏</span><h2>Unit Conversions</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Length</div>1 km = 1000 m · 1 m = 100 cm · 1 cm = 10 mm</div>
+        <div class="fi"><div class="flbl">Mass</div>1 kg = 1000 g · 1 t = 1000 kg</div>
+        <div class="fi"><div class="flbl">Capacity</div>1 L = 1000 mL · 1 kL = 1000 L</div>
+        <div class="fi"><div class="flbl">Time</div>1 min = 60 s · 1 hr = 60 min · 1 day = 24 hr</div>
+        <div class="fi"><div class="flbl">Area</div>1 m² = 10,000 cm² · 1 ha = 10,000 m²</div>
+        <div class="fi"><div class="flbl">Volume</div>1 m³ = 1,000,000 cm³ · 1 L = 1000 cm³</div>
+      </div>
+    </div>
+
+    <div class="card cp">
+      <div class="ch"><span class="ico">🔍</span><h2>Number Types &amp; Divisibility</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Prime</div>Only factors are 1 and itself (2,3,5,7,11,13...)</div>
+        <div class="fi"><div class="flbl">Composite</div>Has more than 2 factors</div>
+        <div class="fi"><div class="flbl">÷ by 2</div>Last digit is even</div>
+        <div class="fi"><div class="flbl">÷ by 3</div>Digit sum divisible by 3</div>
+        <div class="fi"><div class="flbl">÷ by 4</div>Last 2 digits divisible by 4</div>
+        <div class="fi"><div class="flbl">÷ by 5</div>Ends in 0 or 5</div>
+        <div class="fi"><div class="flbl">÷ by 9</div>Digit sum divisible by 9</div>
+        <div class="fi"><div class="flbl">÷ by 10</div>Ends in 0</div>
+      </div>
+    </div>
+
+    <div class="card cg">
+      <div class="ch"><span class="ico">📉</span><h2>Negative Numbers</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Add negative</div><span class="math">5 + (−3) = 5 − 3 = 2</span></div>
+        <div class="fi"><div class="flbl">Sub negative</div><span class="math">5 − (−3) = 5 + 3 = 8</span></div>
+        <div class="fi"><div class="flbl">+×+ or −×−</div>= Positive</div>
+        <div class="fi"><div class="flbl">+×− or −×+</div>= Negative</div>
+        <div class="fi"><div class="flbl">Number line</div>Left = smaller, Right = larger</div>
+        <div class="fi"><div class="flbl">Example</div><span class="math">−3 × −4 = +12</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EXAM STRATEGIES -->
+  <div class="section-title">Exam Strategies</div>
+  <div class="grid">
+    <div class="card cb">
+      <div class="ch"><span class="ico">🧠</span><h2>Problem Solving Steps</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">Step 1</div>Read the question twice — underline key numbers and the question being asked</div>
+        <div class="fi"><div class="flbl">Step 2</div>Identify what type of problem it is (area? percentage? algebra?)</div>
+        <div class="fi"><div class="flbl">Step 3</div>Write the formula first, then substitute numbers in</div>
+        <div class="fi"><div class="flbl">Step 4</div>Show ALL working — partial marks are available</div>
+        <div class="fi"><div class="flbl">Step 5</div>Check: does your answer make sense? Right units?</div>
+        <div class="fi"><div class="flbl">Step 6</div>If stuck, eliminate wrong answers and estimate</div>
+      </div>
+    </div>
+    <div class="card cg">
+      <div class="ch"><span class="ico">⏱️</span><h2>Time Management</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">1 mark Qs</div>~1 minute max — don't overthink</div>
+        <div class="fi"><div class="flbl">2 mark Qs</div>~2-3 minutes — show 1 step of working</div>
+        <div class="fi"><div class="flbl">3 mark Qs</div>~4-5 minutes — full working required</div>
+        <div class="fi"><div class="flbl">If stuck</div>Mark it, move on, come back at the end</div>
+        <div class="fi"><div class="flbl">Last 5 min</div>Check unanswered questions — never leave blank</div>
+        <div class="fi"><div class="flbl">Estimate</div>Round numbers to check if answer is reasonable</div>
+      </div>
+    </div>
+    <div class="card cy">
+      <div class="ch"><span class="ico">❌</span><h2>Common Mistakes to Avoid</h2></div>
+      <div class="fl">
+        <div class="fi"><div class="flbl">BODMAS</div>Doing addition before multiplication without brackets</div>
+        <div class="fi"><div class="flbl">Units</div>Forgetting to write cm², m³ etc in answers</div>
+        <div class="fi"><div class="flbl">Fractions</div>Adding denominators instead of finding LCD</div>
+        <div class="fi"><div class="flbl">Pythagoras</div>Using it on non-right-angled triangles</div>
+        <div class="fi"><div class="flbl">Median</div>Forgetting to sort data in order first</div>
+        <div class="fi"><div class="flbl">Probability</div>Writing P > 1 (impossible — max is 1)</div>
+        <div class="fi"><div class="flbl">Negatives</div>−×− = positive (not negative!)</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const WORKER_URL = "https://proud-resonance-5c9e.ericbui670.workers.dev";
+
+async function callGroq(prompt, maxTokens) {
+  const res = await fetch(WORKER_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "llama-3.3-70b-versatile",
+      max_tokens: maxTokens,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+  const data = await res.json();
+  if (!data.choices?.[0]) throw new Error(JSON.stringify(data));
+  return data.choices[0].message.content;
+}
+
+// ══════════════════════════════════════════
+// SOLVER
+// ══════════════════════════════════════════
+const mathInput = document.getElementById('mathInput');
+const solveBtn = document.getElementById('solveBtn');
+const solveResult = document.getElementById('solveResult');
+const solveLoading = document.getElementById('solveLoading');
+const solveInner = document.getElementById('solveInner');
+let solveHistory = [];
+
+function quickSolve(q) { mathInput.value = q; solveProblem(); }
+
+async function solveProblem() {
+  const q = mathInput.value.trim();
+  if (!q) return;
+  solveResult.className = 'visible';
+  solveLoading.style.display = 'flex';
+  solveInner.style.display = 'none';
+  solveResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  try {
+    const raw = await callGroq(`You are a Year 7 Australian NAPLAN maths tutor. Solve this problem clearly with every step shown.
+
+Problem: ${q}
+
+Reply ONLY in this exact JSON with no markdown or backticks:
+{"answer":"<final answer e.g. x = 5 or 36 cm²>","steps":[{"step":"<what you are doing>","math":"<the actual calculation>"}],"tip":"<one useful exam tip under 20 words>","topic":"<one word topic e.g. algebra, fractions, geometry>"}
+
+Max 6 steps. Year 7 level language.`, 800);
+
+    const r = JSON.parse(raw.replace(/```json|```/g, '').trim());
+    displaySolution(r);
+    addHistory(q);
+  } catch(e) {
+    solveLoading.style.display = 'none';
+    solveInner.innerHTML = `<div style="padding:1rem 1.4rem;color:var(--r);font-size:.88rem;">⚠️ Error: ${e.message}</div>`;
+    solveInner.style.display = 'block';
+  }
+}
+
+function displaySolution(r) {
+  solveLoading.style.display = 'none';
+  solveInner.style.display = 'block';
+  let html = `<div class="result-answer"><div class="ans-label">Answer</div><div class="ans-val">${r.answer||'—'}</div></div>`;
+  if (r.steps?.length) {
+    html += `<div class="result-steps"><div class="steps-label">Step-by-step working</div>`;
+    r.steps.forEach((s,i) => {
+      html += `<div class="step"><div class="step-num">${i+1}</div><div class="step-text">${s.step}${s.math?`<br><span class="step-math">${s.math}</span>`:''}</div></div>`;
+    });
+    html += `</div>`;
+  }
+  if (r.tip) html += `<div class="result-tip">💡 Exam tip: ${r.tip}</div>`;
+  solveInner.innerHTML = html;
+}
+
+solveBtn.addEventListener('click', solveProblem);
+mathInput.addEventListener('keydown', e => { if (e.key==='Enter') solveProblem(); });
+
+// ══════════════════════════════════════════
+// HISTORY
+// ══════════════════════════════════════════
+function addHistory(q) {
+  solveHistory = [q, ...solveHistory.filter(x=>x!==q)].slice(0,8);
+  renderHistory();
+}
+function renderHistory() {
+  const strip = document.getElementById('historyStrip');
+  const items = document.getElementById('historyItems');
+  if (!solveHistory.length) { strip.className='history-strip'; return; }
+  strip.className='history-strip visible';
+  items.innerHTML = solveHistory.map(q =>
+    `<span class="hist-item" onclick="quickSolve('${q.replace(/'/g,"\'")}')">${q}</span>`
+  ).join('');
+}
+
+// ══════════════════════════════════════════
+// AI TUTOR CHAT
+// ══════════════════════════════════════════
+const tutorInput = document.getElementById('tutorInput');
+const tutorBtn = document.getElementById('tutorBtn');
+const chatHistory = document.getElementById('chatHistory');
+let chatMessages = [];
+
+function quickAsk(q) { tutorInput.value = q; sendTutorMessage(); }
+
+function addChatMsg(role, text) {
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  div.innerHTML = `<div class="msg-avatar ${role}">${role==='ai'?'AI':'You'}</div><div class="msg-bubble ${role}">${text}</div>`;
+  chatHistory.appendChild(div);
+  chatHistory.scrollTop = chatHistory.scrollHeight;
+}
+
+function addTypingIndicator() {
+  const div = document.createElement('div');
+  div.className = 'chat-msg ai'; div.id = 'typing';
+  div.innerHTML = `<div class="msg-avatar ai">AI</div><div class="msg-bubble ai"><div class="loading-dots" style="padding:0"><span></span><span></span><span></span></div></div>`;
+  chatHistory.appendChild(div);
+  chatHistory.scrollTop = chatHistory.scrollHeight;
+}
+
+async function sendTutorMessage() {
+  const q = tutorInput.value.trim();
+  if (!q) return;
+  tutorInput.value = '';
+  addChatMsg('user', q);
+  chatMessages.push({ role:'user', content: q });
+  addTypingIndicator();
+  tutorBtn.disabled = true;
+
+  try {
+    const systemPrompt = `You are a friendly, encouraging Year 7 NAPLAN maths tutor in Australia. Explain concepts clearly and simply for a 12-13 year old student. Use short paragraphs. When showing calculations, wrap them in [MATH]...[/MATH] tags. Keep answers concise — 3-5 sentences max unless a full worked example is needed. Always end with an encouraging note or a tip.`;
+
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "llama-3.3-70b-versatile",
+        max_tokens: 600,
+        messages: [{ role: "system", content: systemPrompt }, ...chatMessages]
+      })
+    });
+    const tutorData = await res.json();
+    const reply = tutorData?.choices?.[0]?.message?.content || "Sorry, I couldn't get a response. Try again!";
+    chatMessages.push({ role:'assistant', content: reply });
+    document.getElementById('typing')?.remove();
+
+    const formatted = reply.replace(/\[MATH\](.*?)\[\/MATH\]/g, (_, m) =>
+      `<span style="font-family:'Orbitron',sans-serif;font-size:.78rem;color:var(--p);background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.2);border-radius:5px;padding:.15rem .5rem;display:inline-block;margin:.2rem 0">${m}</span>`
+    );
+    addChatMsg('ai', formatted);
+  } catch(e) {
+    document.getElementById('typing')?.remove();
+    addChatMsg('ai', `⚠️ Error: ${e.message}`);
+  }
+  tutorBtn.disabled = false;
+}
+
+tutorBtn.addEventListener('click', sendTutorMessage);
+tutorInput.addEventListener('keydown', e => { if (e.key==='Enter') sendTutorMessage(); });
+
+// ══════════════════════════════════════════
+// PRACTICE QUESTION GENERATOR
+// ══════════════════════════════════════════
+let selectedTopic = 'mixed';
+let currentQuestion = '';
+let currentAnswer = '';
+let correctCount = 0, wrongCount = 0, streak = 0;
+
+document.querySelectorAll('.ptopic').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.ptopic').forEach(t => t.classList.remove('sel'));
+    el.classList.add('sel');
+    selectedTopic = el.dataset.topic;
+  });
+});
+
+const genBtn = document.getElementById('genBtn');
+const checkBtn = document.getElementById('checkBtn');
+const practiceQuestion = document.getElementById('practiceQuestion');
+const practiceAnswer = document.getElementById('practiceAnswer');
+const practiceResult = document.getElementById('practiceResult');
+
+async function generateQuestion() {
+  currentQuestion = '';
+  currentAnswer = '';
+  practiceAnswer.value = '';
+  practiceResult.className = '';
+  practiceResult.style.display = 'none';
+  practiceQuestion.textContent = 'Generating question...';
+  genBtn.disabled = true;
+
+  const topic = selectedTopic === 'mixed'
+    ? ['fractions','percentages','algebra','area and perimeter','probability','statistics','pythagoras','ratios','powers and roots','negative numbers','BODMAS'][Math.floor(Math.random()*11)]
+    : selectedTopic;
+
+  try {
+    const raw = await callGroq(`Generate a single Year 7 NAPLAN maths practice question on the topic: ${topic}.
+
+Rules:
+- One clear question only, appropriate difficulty for Year 7
+- No multiple choice — must have a single numerical or short answer
+- Include all necessary numbers and context in the question
+- Keep it concise (one sentence if possible)
+
+Reply ONLY in this exact JSON with no markdown or backticks:
+{"question":"<the question text>","answer":"<exact answer, numbers only or simple expression like x=5>","working":"<brief 1-2 line working so student can check their method>"}`, 300);
+
+    const r = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    currentQuestion = r.question;
+    currentAnswer = r.answer.toString().toLowerCase().trim();
+    practiceQuestion.textContent = r.question;
+    practiceAnswer.placeholder = 'Type your answer...';
+    practiceAnswer.focus();
+    genBtn.dataset.working = r.working || '';
+  } catch(e) {
+    practiceQuestion.textContent = '⚠️ Could not generate question. Try again.';
+  }
+  genBtn.disabled = false;
+}
+
+function checkAnswer() {
+  if (!currentQuestion) { showToast('Generate a question first!'); return; }
+  const userAns = practiceAnswer.value.trim().toLowerCase().replace(/\s+/g,'');
+  const correct = currentAnswer.replace(/\s+/g,'');
+
+  const isCorrect = userAns === correct ||
+    userAns === correct.replace(/[^0-9.]/g,'') ||
+    (!isNaN(parseFloat(userAns)) && !isNaN(parseFloat(correct)) && Math.abs(parseFloat(userAns) - parseFloat(correct)) < 0.01);
+
+  if (isCorrect) {
+    correctCount++; streak++;
+    practiceResult.className = 'correct';
+    practiceResult.innerHTML = `✅ Correct! Well done!${streak >= 3 ? ` 🔥 ${streak} in a row!` : ''}<br><span style="font-size:.82rem;opacity:.85">Working: ${genBtn.dataset.working||''}</span>`;
+  } else {
+    wrongCount++; streak = 0;
+    practiceResult.className = 'wrong';
+    practiceResult.innerHTML = `❌ Not quite. The answer is <strong>${currentAnswer}</strong><br><span style="font-size:.82rem;opacity:.85">Working: ${genBtn.dataset.working||''}</span>`;
+  }
+
+  document.getElementById('correctCount').textContent = correctCount;
+  document.getElementById('wrongCount').textContent = wrongCount;
+  document.getElementById('streakCount').textContent = streak;
+}
+
+genBtn.addEventListener('click', generateQuestion);
+checkBtn.addEventListener('click', checkAnswer);
+practiceAnswer.addEventListener('keydown', e => { if (e.key==='Enter') checkAnswer(); });
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+const toast = document.getElementById('toast');
+let toastT;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
